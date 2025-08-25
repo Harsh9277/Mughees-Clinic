@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambulatory Services & Gynaecology</title>
+    <style>
+        :root {
+            --primary-color: #005f73;
+            --secondary-color: #0a9396;
+            --accent-color: #94d2bd;
+            --light-color: #f4f8fb;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: linear-gradient(rgba(244, 248, 251, 0.9), rgba(244, 248, 251, 0.9)), 
+                              url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 95, 115, 0.8) 0%, rgba(10, 147, 150, 0.6) 100%);
+            z-index: 1;
+        }
+
+        header h1, header p {
+            position: relative;
+            z-index: 2;
+            margin: 0.5rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background-color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 30px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-top: 25px;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+        }
+
+        ul {
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .specialist-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            background-color: #f0faf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .specialist-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 4px solid var(--accent-color);
+        }
+
+        .specialist-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+                padding: 10px;
+            }
+            
+            nav a {
+                margin: 5px 10px;
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 20px;
+                margin: 20px 10px;
+            }
+            
+            .specialist-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .specialist-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            header p {
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ambulatory Services</h1>
+        <p>Quality Medical Care — Anytime, Anywhere</p>
+    </header>
+
+    <nav>
+        <a href="#">Ambulatory</a>
+        <a href="#">Gynaecology</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="container">
+        <section>
+            <h2>About Our Ambulatory Services</h2>
+            <p>Our Ambulatory Services provide medical care without the need for hospital admission. 
+               We are equipped with modern facilities and expert medical staff to ensure patients receive 
+               prompt diagnosis, treatment, and follow-up in a convenient outpatient setting.</p>
+
+            <h3>We Offer:</h3>
+            <ul>
+                <li>Outpatient Medical Consultations</li>
+                <li>Minor Surgical Procedures</li>
+                <li>Diagnostic Testing & Imaging</li>
+                <li>Vaccinations & Preventive Care</li>
+                <li>Emergency Medical Transport</li>
+                <li>Chronic Disease Management</li>
+                <li>Physical Therapy Services</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Gynaecology Services</h2>
+            <p>Alongside our ambulatory facilities, we provide expert Gynaecology care for women's health needs with compassion and confidentiality.</p>
+            
+            <h3>Specialized Care For:</h3>
+            <ul>
+                <li>Pregnancy & Antenatal Checkups</li>
+                <li>PCOS & Hormonal Disorders</li>
+                <li>Menstrual Irregularities</li>
+                <li>Fertility Evaluation & Testing</li>
+                <li>Menopause Care</li>
+                <li>Contraceptive Counseling</li>
+                <li>Minimally Invasive Gynecologic Surgery</li>
+            </ul>
+
+            <div class="specialist-card">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Mohd. Mughees Ansari" class="specialist-img">
+                <div class="specialist-info">
+                    <h3>Our Specialist</h3>
+                    <p><strong>Dr. Mohd. Mughees Ansari</strong> — MBBS, MD (Gynaecology & Obstetrics)<br>
+                    A highly experienced specialist with over 15 years of expertise in women's healthcare, 
+                    committed to providing compassionate and effective treatment with a patient-centered approach.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Ambulatory Medical Center. All Rights Reserved.</p>
+        <p>Contact: info@ambulatorymedical.com | Phone: (123) 456-7890</p>
+    </footer>
+
+</body>
+</html>

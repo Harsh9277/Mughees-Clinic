@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertility Services - Dr. Mohd. Mughess Ansari</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #7b4d57;
+            --secondary-color: #e6c6d0;
+            --accent-color: #fce4ec;
+            --text-color: #4b2c33;
+            --light-pink: #fff7f9;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--light-pink);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.08;
+            z-index: -1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), #d8b0bb);
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--text-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), #a87b87);
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.1rem;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin: 0 0 20px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            margin-left: 20px;
+            list-style-type: none;
+        }
+        
+        ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        ul li::before {
+            content: "\f005";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 0.8rem;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, var(--accent-color), #f8d5e2);
+            border-left: 5px solid var(--primary-color);
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .info-box:hover {
+            animation: none;
+            background: linear-gradient(135deg, #f8d5e2, var(--accent-color));
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--secondary-color), #d8b0bb);
+            text-align: center;
+            padding: 20px;
+            color: var(--text-color);
+            margin-top: 50px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(75, 44, 51, 0.2);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(123, 77, 87, 0.1);
+            }
+            100% {
+                box-shadow: 0 0 0 10px rgba(123, 77, 87, 0);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+                margin: 20px auto;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            header p {
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            ul li {
+                padding-left: 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Button style for potential CTA */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), #9a5d6a);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #9a5d6a, var(--primary-color));
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Fertility Services</h1>
+    <p>Helping You on Your Journey to Parenthood</p>
+</header>
+
+<div class="container">
+    <section>
+        <h2>About Fertility Services</h2>
+        <p>
+            Fertility services help couples and individuals who are experiencing difficulty in conceiving. 
+            Dr. Mohd. Mughess Ansari, a specialist gynecologist, provides personalized, compassionate, and 
+            advanced fertility care to address both male and female reproductive challenges.
+        </p>
+    </section>
+
+    <section>
+        <h2>When to Consider Fertility Services</h2>
+        <p>
+            You may benefit from fertility evaluation and treatment if you have:
+        </p>
+        <ul>
+            <li>Been trying to conceive for over a year without success</li>
+            <li>Irregular or absent menstrual cycles</li>
+            <li>History of pelvic infections or surgeries</li>
+            <li>Known reproductive health conditions (e.g., endometriosis, PCOS)</li>
+            <li>Male infertility concerns</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>Fertility Treatments Offered</h2>
+        <ul>
+            <li><strong>Ovulation Induction:</strong> Medications to stimulate egg production.</li>
+            <li><strong>Intrauterine Insemination (IUI):</strong> Placing healthy sperm directly into the uterus.</li>
+            <li><strong>In Vitro Fertilization (IVF):</strong> Fertilizing eggs outside the body and transferring embryos.</li>
+            <li><strong>Egg Freezing:</strong> Preserving eggs for future use.</li>
+            <li><strong>Male Fertility Support:</strong> Diagnostic and treatment options for male partners.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Advanced Diagnostic Tests</h2>
+        <p>
+            Accurate diagnosis is essential for effective fertility care. Dr. Ansari offers:
+        </p>
+        <ul>
+            <li>Hormonal blood tests</li>
+            <li>Ultrasound scans</li>
+            <li>Hysterosalpingography (HSG)</li>
+            <li>Semen analysis</li>
+            <li>Laparoscopic evaluation</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>Support Throughout Your Journey</h2>
+        <p>
+            Dr. Mughess Ansari understands that fertility challenges can be emotionally and physically demanding. 
+            His approach includes not only advanced medical treatment but also emotional support and guidance at 
+            every step.
+        </p>
+        <ul>
+            <li>Confidential counseling sessions</li>
+            <li>Customized treatment plans</li>
+            <li>Healthy lifestyle recommendations</li>
+            <li>Continuous monitoring and feedback</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Why Choose Dr. Mohd. Mughess Ansari?</h2>
+        <ul>
+            <li>Extensive experience in fertility and gynecologic care</li>
+            <li>State-of-the-art facilities</li>
+            <li>High success rates in assisted reproductive techniques</li>
+            <li>Personalized, patient-centered care</li>
+        </ul>
+        <a href="#" class="cta-button">Schedule a Consultation</a>
+    </section>
+</div>
+
+<footer>
+    <p>© 2025 Dr. Mohd. Mughess Ansari | Specialist in Fertility & Gynecologic Care</p>
+</footer>
+
+</body>
+</html>

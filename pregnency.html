@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregnancy Care</title>
+    <style>
+        :root {
+            --primary-color: #7b4d57;
+            --secondary-color: #e6c6d0;
+            --accent-color: #fce4ec;
+            --text-color: #4b2c33;
+            --light-pink: #fff7f9;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--light-pink);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1575505586569-646b2ca898fc?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--text-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        header:hover {
+            background-color: #dbb9c4;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.1rem;
+            animation: fadeIn 1.2s ease;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        h2:hover::after {
+            width: 100px;
+        }
+        
+        p {
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        
+        ul {
+            margin-left: 20px;
+            padding-left: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            transition: transform 0.2s ease;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        li:hover {
+            transform: translateX(5px);
+        }
+        
+        li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+        }
+        
+        .info-box {
+            background-color: var(--accent-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 15px;
+            color: var(--text-color);
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+        
+        section {
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            margin-top: 20px;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            p, li {
+                font-size: 1rem;
+            }
+            
+            .info-box {
+                padding: 15px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            ul {
+                margin-left: 15px;
+                padding-left: 10px;
+            }
+            
+            li {
+                padding-left: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pregnancy Care</h1>
+    <p>Ensuring a Healthy Journey for You and Your Baby</p>
+</header>
+
+<div class="container">
+    <section>
+        <h2>What is Pregnancy Care?</h2>
+        <p>
+            Pregnancy care, also known as prenatal care, is the health care provided during pregnancy 
+            to ensure the well-being of both the mother and the developing baby. Regular checkups and 
+            guidance from a gynecologist help monitor the pregnancy's progress, prevent complications, 
+            and prepare for a safe delivery.
+        </p>
+    </section>
+
+    <section>
+        <h2>Why is Pregnancy Care Important?</h2>
+        <p>
+            Proper pregnancy care ensures early detection of potential risks and promotes a healthy 
+            pregnancy experience. It includes:
+        </p>
+        <ul>
+            <li>Monitoring baby's growth and development</li>
+            <li>Preventing and managing pregnancy-related complications</li>
+            <li>Providing nutritional and lifestyle guidance</li>
+            <li>Ensuring mental and emotional well-being</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>Key Aspects of Pregnancy Care</h2>
+        <ul>
+            <li>Regular prenatal checkups</li>
+            <li>Ultrasound scans to monitor development</li>
+            <li>Blood and urine tests</li>
+            <li>Folic acid and iron supplements</li>
+            <li>Blood pressure and weight monitoring</li>
+            <li>Vaccinations during pregnancy</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Stages of Pregnancy Care</h2>
+        <h3>First Trimester (Weeks 1–12)</h3>
+        <p>
+            Focuses on confirming pregnancy, checking for any initial complications, and providing 
+            advice on healthy lifestyle changes.
+        </p>
+
+        <h3>Second Trimester (Weeks 13–27)</h3>
+        <p>
+            Involves monitoring the baby's growth, managing body changes, and screening for any 
+            mid-pregnancy conditions such as gestational diabetes.
+        </p>
+
+        <h3>Third Trimester (Weeks 28–40)</h3>
+        <p>
+            Prepares the mother for delivery, checks baby's position, and monitors for any late-term 
+            complications like high blood pressure.
+        </p>
+    </section>
+
+    <section class="info-box">
+        <h2>Tips for a Healthy Pregnancy</h2>
+        <ul>
+            <li>Eat a balanced diet rich in fruits, vegetables, and protein</li>
+            <li>Stay hydrated and avoid harmful substances (alcohol, smoking)</li>
+            <li>Engage in safe, light exercises like walking or prenatal yoga</li>
+            <li>Get adequate rest and manage stress</li>
+            <li>Attend all prenatal appointments</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>When to Seek Immediate Medical Attention</h2>
+        <p>If you experience any of the following during pregnancy, contact your gynecologist immediately:</p>
+        <ul>
+            <li>Severe abdominal pain or cramping</li>
+            <li>Heavy bleeding</li>
+            <li>Severe headaches or vision changes</li>
+            <li>Decreased baby movements</li>
+            <li>Sudden swelling of hands, feet, or face</li>
+        </ul>
+    </section>
+</div>
+
+<footer>
+    <p>© 2025 Dr. Mohd. Mughess Ansari | Specialist in Gynecology & Pregnancy Care</p>
+</footer>
+
+</body>
+</html>

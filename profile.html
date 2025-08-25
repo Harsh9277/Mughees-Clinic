@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Mohd. Mughees Ansari - Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            background-image: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(231, 76, 60, 0.1) 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .resume-container {
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .resume-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resume-container::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+        
+        .header {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .header:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+        
+        .header:hover::before {
+            transform: rotate(45deg) translate(20px, -20px);
+        }
+        
+        .name-title h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .name-title h1 span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-top: 5px;
+        }
+        
+        .contact-info {
+            margin-top: 15px;
+        }
+        
+        .contact-info p {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+        
+        .section {
+            margin: 25px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section h2::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .section:hover h2::after {
+            width: 80px;
+        }
+        
+        .section p, .section li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .section ul {
+            list-style-type: none;
+        }
+        
+        .section ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+        
+        .section ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .project-item {
+            background: rgba(52, 152, 219, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .project-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            background: rgba(52, 152, 219, 0.1);
+        }
+        
+        .project-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        @media (min-width: 768px) {
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .contact-info {
+                margin-top: 0;
+                text-align: right;
+            }
+            
+            .name-title h1 span {
+                display: inline;
+                margin-left: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .resume-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .name-title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-info p {
+                font-size: 0.85rem;
+            }
+            
+            .section h2 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Animation classes */
+        .animate-pop {
+            animation: popIn 0.6s ease-out forwards;
+        }
+        
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            80% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+        
+        /* Floating animation for header */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="resume-container animate-pop">
+    <header class="header floating">
+        <div class="name-title">
+            <h1>MOHD. MUGHEES ANSARI <span>B.Tech (AI & ML)</span></h1>
+        </div>
+        <div class="contact-info">
+            <p><i class="fas fa-phone"></i> 7905260739</p>
+            <p><i class="fas fa-envelope"></i> mohdmughees1@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Gorakhpur, Uttar Pradesh, India</p>
+        </div>
+    </header>
+
+    <section class="section animate-pop delay-1">
+        <h2>Objective</h2>
+        <p>
+            A motivated B.Tech student with a strong foundation in Machine Learning, Computer Vision, and Python programming.
+            I seek to apply my technical skills in challenging environments to solve real-world problems and contribute to innovation.
+        </p>
+    </section>
+
+    <section class="section animate-pop delay-1">
+        <h2>Education</h2>
+        <ul>
+            <li><strong>B-Tech in Computer Science (AI & ML)</strong> - KIPM College of Engineering & Technology (Expected 2026)</li>
+            <li><strong>Intermediate</strong> - Stepping Stone Inter College (2022)</li>
+            <li><strong>High School</strong> - Jubilee Inter College (2020)</li>
+        </ul>
+    </section>
+
+    <section class="section animate-pop delay-2">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Kotlin</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">OpenCV</span>
+            <span class="skill-tag">Computer Vision</span>
+            <span class="skill-tag">Android Development</span>
+        </div>
+    </section>
+
+    <section class="section animate-pop delay-2">
+        <h2>Key Projects</h2>
+        <div class="project-item">
+            <h3>Anomaly Detection using Machine Learning</h3>
+            <p>Developed a system to detect anomalies in industrial equipment using sensor data and ML algorithms.</p>
+        </div>
+        <div class="project-item">
+            <h3>Plant Disease Detection using Machine Learning</h3>
+            <p>Created a CNN model to identify plant diseases from leaf images with 92% accuracy.</p>
+        </div>
+        <div class="project-item">
+            <h3>Attendance System using Facial Recognition</h3>
+            <p>Built a real-time attendance system using OpenCV and face recognition algorithms.</p>
+        </div>
+    </section>
+
+    <section class="section two-column animate-pop delay-3">
+        <div>
+            <h2>Achievements</h2>
+            <ul>
+                <li>1st Place - AKTU Literary Tech Fest (Zonal Level)</li>
+                <li>1st Prize - Gorakhpur Mahotsav Science Exhibition</li>
+                <li>Best Paper Award - College Tech Symposium</li>
+            </ul>
+        </div>
+        <div>
+            <h2>Extracurricular Activities</h2>
+            <ul>
+                <li>Google Developer Student Club</li>
+                <li>Drama Performer</li>
+                <li>Event Volunteer</li>
+                <li>Marketing Head in 10X Club</li>
+            </ul>
+        </div>
+        <div>
+            <h2>Languages</h2>
+            <ul>
+                <li>English (Fluent)</li>
+                <li>Hindi (Native)</li>
+                <li>Urdu (Proficient)</li>
+            </ul>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Add intersection observer for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+        const sections = document.querySelectorAll('.section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        sections.forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    });
+</script>
+
+</body>
+</html>

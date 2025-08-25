@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Dr. Mohd. Mughees Ansari - Gynecology Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2b6cb0;
+            --secondary: #4299e1;
+            --accent: #f56565;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(43, 108, 176, 0.8) 0%, rgba(66, 153, 225, 0.6) 100%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            transform: translateY(0);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        /* Service Cards */
+        .service-card {
+            transition: var(--transition);
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Cards */
+        .contact-card {
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateX(5px);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Map Container */
+        .map-container {
+            height: 400px;
+            transition: var(--transition);
+        }
+
+        .map-container:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content {
+                padding: 0 1rem;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .logo img {
+                height: 40px;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        /* Animation for elements */
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pulse animation for important elements */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse:hover {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 60px 0 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: #e74c3c;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+            color: #bdc3c7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 5px 0;
+        }
+
+        .footer-links a:hover {
+            color: #e74c3c;
+            padding-left: 5px;
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #34495e;
+            color: #ecf0f1;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #e74c3c;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Footer */
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 pt-20">
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f2acf867-a8a6-4c11-9de6-0c4318554651.png" alt="Clinic logo with medical cross symbol in blue and white colors">
+                    <span class="logo-text">Dr. Mohd. Mughees Ansari</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about_us.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="testimonial.html">Testimonials</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.html#contact">Appointment</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Expert Gynaecological Care You Can Trust</h1>
+                <p>Dr. Mohd. Mughees Ansari provides compassionate and professional gynaecological services with years of experience in women's health.</p>
+                <div class="flex flex-wrap gap-4 mt-6">
+                    <a href="index.html#contact" class="btn pulse">Book Appointment</a>
+                    <a href="service.html" class="btn btn-outline pulse">Our Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-100 animate-fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-800 animate-slide-up">Specialized Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-baby fa-3x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Pregnancy Care</h3>
+                    <p class="text-gray-700">Comprehensive prenatal and postnatal care including ultrasound, genetic screening, and high-risk pregnancy management.</p>
+                </div>
+                
+                <div class="service-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-hospital fa-3x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Minimally Invasive Surgery</h3>
+                    <p class="text-gray-700">Advanced laparoscopic procedures for fibroids, endometriosis, hysterectomy, and other gynecological conditions.</p>
+                </div>
+                
+                <div class="service-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-heartbeat fa-3x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Fertility Treatments</h3>
+                    <p class="text-gray-700">Evaluation and treatment of infertility with personalized fertility enhancement protocols.</p>
+                </div>
+                
+                <div class="service-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-procedures fa-3x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Gynecological Oncology</h3>
+                    <p class="text-gray-700">Diagnosis and treatment of cervical, ovarian, and uterine cancers with comprehensive care.</p>
+                </div>
+                
+                <div class="service-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-female fa-3x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Menopause Management</h3>
+                    <p class="text-gray-700">Holistic approach to menopause symptoms including hormonal therapy alternatives.</p>
+                </div>
+                
+                <div class="service-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-notes-medical fa-3x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Routine Check-ups</h3>
+                    <p class="text-gray-700">Complete well-woman exams including Pap smears, breast exams, and contraceptive counseling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-gray-50 animate-fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-800 animate-slide-up">Patient Testimonials</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9b0fc2e4-e4e8-47e2-b19e-aa06f898bcf2.png" alt="Patient" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-semibold">Mrs. Sharma</h4>
+                            <p class="text-gray-500 text-sm">Pregnancy Care</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Dr. Ansari provided exceptional care throughout my high-risk pregnancy. His expertise and calming presence made all the difference."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e6a7ee29-8fd7-432e-b0a2-766f12eec7c3.png" alt="Patient" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-semibold">Mrs. Khan</h4>
+                            <p class="text-gray-500 text-sm">Fertility Treatment</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"After years of struggling, Dr. Ansari's fertility treatment gave us our beautiful twins. We'll be forever grateful for his care and support."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c70d7674-a537-41b0-95a7-94fce022a90d.png" alt="Patient" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-semibold">Mrs. Gupta</h4>
+                            <p class="text-gray-500 text-sm">Menopause Care</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Dr. Ansari's holistic approach to menopause management completely transformed my quality of life. His patience and knowledge are remarkable."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white animate-fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-800 animate-slide-up">Contact Information</h2>
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Contact Form -->
+                <div class="lg:w-1/2 animate-slide-up">
+                    <div class="bg-blue-50 p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-800">Send Us a Message</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-blue-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-blue-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-blue-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                                <select id="subject" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-blue-500 transition duration-300">
+                                    <option value="appointment">Appointment Booking</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="emergency">Emergency</option>
+                                    <option value="feedback">Feedback</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-700 mb-2">Your Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-blue-500 transition duration-300"></textarea>
+                            </div>
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded font-semibold transition duration-300 transform hover:scale-105">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Contact Details -->
+                <div class="lg:w-1/2 space-y-8 animate-slide-up">
+                    <div class="contact-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-start">
+                            <div class="text-blue-600 mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Clinic Address</h3>
+                                <p class="text-gray-700">Ansari Women's Care Center<br>
+                                123 Medical Plaza, Aligarh<br>
+                                Uttar Pradesh, India - 202001</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-start">
+                            <div class="text-blue-600 mr-4 mt-1">
+                                <i class="fas fa-phone-alt fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Contact Numbers</h3>
+                                <p class="text-gray-700">Clinic: +91 9876543210<br>
+                                Emergency: +91 9876543211<br>
+                                WhatsApp: +91 9876543212</p>
+                                <p class="mt-2 text-sm text-gray-500">Available 24/7 for emergencies</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-start">
+                            <div class="text-blue-600 mr-4 mt-1">
+                                <i class="fas fa-envelope fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Email Address</h3>
+                                <p class="text-gray-700">dr.mughees.ansari@example.com<br>
+                                appointments@ansariwomenscare.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <div class="flex items-start">
+                            <div class="text-blue-600 mr-4 mt-1">
+                                <i class="fas fa-calendar-alt fa-2x"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Working Hours</h3>
+                                <p class="text-gray-700">Monday - Friday: 9:00 AM - 5:00 PM<br>
+                                Saturday: 9:00 AM - 2:00 PM<br>
+                                Sunday: Emergency Only</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="py-8 bg-gray-100 animate-fade-in">
+        <div class="container mx-auto px-4">
+            <div class="bg-white p-4 rounded-lg shadow-md transition duration-300 hover:shadow-lg">
+                <h3 class="text-xl font-semibold mb-4 text-center text-blue-800">Our Location</h3>
+                <div class="map-container rounded-lg overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.6340199343585!2d77.06981011507836!3d28.42026068249604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d3a864a93f8b1%3A0x9c8e2213039536f4!2sAligarh%20Muslim%20University!5e0!3m2!1sen!2sin!4v1676728378799!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white animate-fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-blue-800 animate-slide-up">Frequently Asked Questions</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6">
+                    <button class="accordion-btn flex justify-between items-center w-full px-4 py-3 bg-blue-50 text-left rounded-lg font-semibold text-blue-800 hover:bg-blue-100 transition duration-300">
+                        <span>What should I bring to my first appointment?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-4 py-3 bg-white hidden">
+                        <p class="text-gray-700">Please bring your ID proof, any previous medical records, list of current medications, insurance information (if applicable), and any relevant test reports or scans.</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <button class="accordion-btn flex justify-between items-center w-full px-4 py-3 bg-blue-50 text-left rounded-lg font-semibold text-blue-800 hover:bg-blue-100 transition duration-300">
+                        <span>Do you accept insurance?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-4 py-3 bg-white hidden">
+                        <p class="text-gray-700">Yes, we accept most major health insurance providers. Please contact our office prior to your visit to verify coverage and any necessary pre-authorizations.</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <button class="accordion-btn flex justify-between items-center w-full px-4 py-3 bg-blue-50 text-left rounded-lg font-semibold text-blue-800 hover:bg-blue-100 transition duration-300">
+                        <span>How often should I have a gynecological check-up?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-4 py-3 bg-white hidden">
+                        <p class="text-gray-700">We recommend an annual well-woman exam for all adult women, which includes a pelvic exam, Pap smear (as needed), breast exam, and general health assessment.</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <button class="accordion-btn flex justify-between items-center w-full px-4 py-3 bg-blue-50 text-left rounded-lg font-semibold text-blue-800 hover:bg-blue-100 transition duration-300">
+                        <span>What age should girls have their first gynecological visit?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-4 py-3 bg-white hidden">
+                        <p class="text-gray-700">The American College of Obstetricians and Gynecologists recommends that girls have their first gynecologic visit between the ages of 13 and 15 years.</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <button class="accordion-btn flex justify-between items-center w-full px-4 py-3 bg-blue-50 text-left rounded-lg font-semibold text-blue-800 hover:bg-blue-100 transition duration-300">
+                        <span>What COVID-19 safety measures are in place?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-4 py-3 bg-white hidden">
+                        <p class="text-gray-700">We follow strict sanitization protocols, require masks for all patients and staff, maintain proper ventilation, and schedule patients appropriately to minimize waiting room crowding.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <p>Dr. Mohd. Mughees Ansari provides comprehensive gynaecological care with expertise, compassion, and dedication to women's health.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about_us.html">About Dr. Ansari</a></li>
+                        <li><a href="service.html">Our Services</a></li>
+                        <li><a href="testimonial.html">Patient Stories</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="pregnency.html">Pregnancy Care</a></li>
+                        <li><a href="fertility.html">Fertility Treatments</a></li>
+                        <li><a href="gynecologic.html">Gynecological Oncology</a></li>
+                        <li><a href="menopause.html">Menopause Management</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Ansari Women's Care Center, 123 Medical Plaza, Aligarh, Uttar Pradesh, India - 202001</a></li>
+                        <li><a href="tel:+919876543210"><i class="fas fa-phone-alt"></i> +91 9876543210</a></li>
+                        <li><a href="mailto:dr.mughees.ansari@example.com"><i class="fas fa-envelope"></i> dr.mughees.ansari@example.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Dr. Mohd. Mughees Ansari - Gynaecologist. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+
+        // FAQ Accordion Functionality
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+        
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                // Toggle content visibility
+                content.classList.toggle('hidden');
+                
+                // Rotate icon
+                if (content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Form submission handler
+        const contactForm = document.querySelector('#contact form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message. We will get back to you soon!');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Laboratory & Gynaecology Services</title>
+    <style>
+        :root {
+            --primary-color: #006d77;
+            --secondary-color: #004d4d;
+            --accent-color: #009688;
+            --light-color: #f5f7fa;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+        }
+
+        nav {
+            background-color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        section {
+            padding: 25px;
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        h3 {
+            color: var(--accent-color);
+            margin: 20px 0 10px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        li:hover {
+            transform: translateX(5px);
+        }
+
+        li::before {
+            content: '➤';
+            position: absolute;
+            left: -20px;
+            color: var(--accent-color);
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                margin: 5px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            section {
+                padding: 20px;
+                margin: 15px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 15px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Advanced Clinical Laboratory</h1>
+        <p>Accurate Testing | Reliable Results | Expert Care</p>
+    </header>
+
+    <nav>
+        <a href="#">Laboratory</a>
+        <a href="#">Services</a>
+        <a href="#">Gynaecology</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <section>
+        <h2>About Our Clinical Laboratory</h2>
+        <p>Our Advanced Clinical Laboratory is equipped with state-of-the-art diagnostic equipment to ensure accurate 
+           and timely test results. We provide a wide range of medical tests, from routine blood work to specialized 
+           diagnostic screenings. Our goal is to assist healthcare professionals in making the right medical decisions 
+           for their patients.</p>
+        <h3>Our Services Include:</h3>
+        <ul>
+            <li>Blood Tests & Complete Blood Count (CBC)</li>
+            <li>Urine & Stool Analysis</li>
+            <li>Biochemistry & Hormone Tests</li>
+            <li>Pathology & Cytology Reports</li>
+            <li>Infection & Allergy Testing</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Gynaecology Services</h2>
+        <p>We also offer specialized Gynaecology consultations alongside our laboratory services to ensure women receive 
+           comprehensive healthcare in one place.</p>
+        <h3>Specialized Care For:</h3>
+        <ul>
+            <li>Pregnancy Health Checkups</li>
+            <li>PCOS & Hormonal Balance</li>
+            <li>Menstrual Cycle Issues</li>
+            <li>Fertility Testing</li>
+            <li>Menopause & Post-Menopause Care</li>
+        </ul>
+        <h3>Our Specialist</h3>
+        <p><strong>Dr. Mohd. Mughees Ansari</strong> — MBBS, MD (Gynaecology & Obstetrics)  
+           With over 15 years of experience, Dr. Ansari is committed to providing compassionate and effective care 
+           for women's health needs.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Advanced Clinical Laboratory. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Mohd Mughees Ansari - Patient Testimonials</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --highlight-color: #f1c40f;
+            --section-padding: 80px 0;
+            --primary: #2b6cb0;
+            --secondary: #4299e1;
+            --accent: #f56565;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+        }
+
+        /* Background Mural */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 0.5rem;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            transition: all 0.5s ease;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/827b66ba-255e-4e67-ae70-399b9dcab64c.png') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        /* Keyframe Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        section.services {
+            padding: var(--section-padding);
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 30px;
+        }
+        
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .card-content p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .learn-more {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .learn-more:hover {
+            background-color: var(--dark-color);
+        }
+        
+        .testimonials {
+            padding: var(--section-padding);
+            background-color: rgba(236, 240, 241, 0.9);
+            backdrop-filter: blur(5px);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 60px;
+            color: var(--secondary-color);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-card .service-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .testimonial {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px;
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .rating {
+            color: var(--highlight-color);
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--highlight-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero {
+                padding: 160px 0 90px;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: var(--transition);
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.5rem 0;
+                font-size: 1.1rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .logo img {
+                height: 40px;
+            }
+            
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+            
+            .testimonial-card {
+                padding: 20px;
+            }
+            
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f2acf867-a8a6-4c11-9de6-0c4318554651.png" alt="Clinic logo with medical cross symbol in blue and white colors">
+                    <span class="logo-text">Dr. Mohd. Mughees Ansari</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="about_us.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="testimonial.html">Testimonials</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.html#contact">Appointment</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Patient Success Stories</h1>
+            <p>Hear from our patients about their experiences with Dr. Ansari's exceptional care and the life-changing results they achieved.</p>
+        </div>
+    </section>
+
+    <div class="container" style="margin: 60px auto;">
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <span class="service-tag">Pregnancy Care</span>
+                <div class="author-info">
+                    <h4>Radhika Sharma</h4>
+                    <p>High-Risk Pregnancy Patient</p>
+                </div>
+                <p>"Dr. Ansari's expertise in high-risk pregnancies gave me confidence through complications. His 24/7 availability and compassionate approach resulted in a healthy delivery."</p>
+                <div class="rating">
+                    ★★★★★
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <span class="service-tag">Fertility Services</span>
+                <div class="author-info">
+                    <h4>Priya & Rakesh Varma</h4>
+                    <p>Fertility Treatment Patients</p>
+                </div>
+                <p>"After 5 years of struggling, Dr. Ansari's personalized fertility plan worked in just 3 months. His combination of medical excellence and emotional support was life-changing."</p>
+                <div class="rating">
+                    ★★★★★
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <span class="service-tag">Minimally Invasive Surgery</span>
+                <div class="author-info">
+                    <h4>Ananya Patel</h4>
+                    <p>Fibroid Removal Patient</p>
+                </div>
+                <p>"My laparoscopic surgery was painless with only 1 night hospital stay. Dr. Ansari's surgical precision and post-op follow-up care exceeded all my expectations."</p>
+                <div class="rating">
+                    ★★★★★
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <span class="service-tag">Menopause Management</span>
+                <div class="author-info">
+                    <h4>Sunita Mehra</h4>
+                    <p>Menopause Patient (Age 52)</p>
+                </div>
+                <p>"Dr. Ansari's holistic menopause approach improved my quality of life dramatically. His attention to both hormonal and lifestyle factors made all the difference."</p>
+                <div class="rating">
+                    ★★★★★
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <span class="service-tag">Teen Gynecology</span>
+                <div class="author-info">
+                    <h4>Reena & Daughter (16)</h4>
+                    <p>Teen Health Consult</p>
+                </div>
+                <p>"Dr. Ansari made my teenage daughter comfortable discussing sensitive issues. His gentle approach and adolescent expertise were exactly what we needed."</p>
+                <div class="rating">
+                    ★★★★★
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <span class="service-tag">Routine Care</span>
+                <div class="author-info">
+                    <h4>Neha Khanna</h4>
+                    <p>10-Year Patient</p>
+                </div>
+                <p>"For a decade, Dr. Ansari has provided consistently excellent care. He remembers every detail and makes each visit feel personal and unhurried - a rare quality today."</p>
+                <div class="rating">
+                    ★★★★★
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Patients Choose Dr. Ansari</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e51e6508-bcc3-42b2-a170-31e7a861ea12.png" alt="Modern medical clinic with comfortable seating area and reception desk" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Ambulatory Services</h3>
+                        <p>Our state-of-the-art ambulatory care provides same-day surgical and diagnostic services in a comfortable outpatient setting, minimizing hospital stays while ensuring optimal care.</p>
+                        <a href="ambulatory.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Clinical Laboratory -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/19c74959-7152-49a3-9809-83dc28c848db.png" alt="Modern laboratory with advanced equipment and technicians working on tests" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Clinical Laboratory</h3>
+                        <p>Our accredited clinical laboratory offers comprehensive diagnostic testing with rapid results interpretation, supporting accurate diagnoses and personalized treatment plans.</p>
+                        <a href="laboratory.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Pharmacy -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/63417a3d-16c1-4d97-9cf2-818c5115bef5.png" alt="Well-organized pharmacy shelves with various medications clearly labeled" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Pharmacy</h3>
+                        <p>Our in-house pharmacy provides immediate access to prescribed medications with knowledgeable pharmacists available for consultation on proper usage and potential interactions.</p>
+                        <a href="pharmacy.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Routine Gynecology -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/03558ad8-541e-43cd-a30e-877f93900b3b.png" alt="Female doctor explaining health charts to patient in consultation room" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Routine Gynecology</h3>
+                        <p>Comprehensive well-woman exams including Pap smears, breast exams, contraceptive counseling, STI screenings, and management of menstrual disorders with personalized care.</p>
+                        <a href="routine.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Pregnancy Care -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1fa3b131-c680-494f-8d9c-acb09fc3ac4b.png" alt="Happy pregnant woman having ultrasound examination with doctor" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Pregnancy Care</h3>
+                        <p>From preconception counseling through delivery and postpartum care, we provide complete obstetrical services with advanced fetal monitoring and birthing options.</p>
+                        <a href="pregnency.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Gynecologic Surgery -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1c3f81c5-3452-4900-8d62-fd671350dac8.png" alt="Modern operating room setup for minimally invasive gynecological procedures" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Gynecologic Surgery</h3>
+                        <p>Specialized surgical solutions including minimally invasive laparoscopy, hysteroscopy, and robotic-assisted procedures for conditions like fibroids, endometriosis, and pelvic floor disorders.</p>
+                        <a href="gynecologic.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Fertility Services -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cf3b74bc-4806-4f42-a495-438d37c37a3a.png" alt="Couple consulting with doctor about fertility treatment options" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Fertility Services</h3>
+                        <p>Comprehensive fertility evaluation and treatment including ovulation induction, intrauterine insemination (IUI), and coordination with advanced reproductive technology specialists.</p>
+                        <a href="fertility.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Menopause Management -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/73889474-0601-4bd9-8f8a-c066ef6dc5ea.png" alt="Mature woman discussing treatment options with healthcare provider" />
+                    </div>
+                    <div class="card-content">
+                        <h3>Menopause Management</h3>
+                        <p>Individualized treatment plans for menopausal symptoms including hormone therapy alternatives, bone health assessment, and lifestyle modification guidance.</p>
+                        <a href="menopause.html" class="learn-more">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonial-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Patient Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Successful Deliveries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years of Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Dr. Ansari</h3>
+                    <p>Board-certified OB/GYN with over 15 years of experience providing compassionate, patient-centered care to women of all ages.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="about_us.html">About</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="testimonial.html">Testimonials</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Medical Center Drive, Suite 400</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@dransari.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 8am-5pm</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Dr. Mohd Mughees Ansari. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('active');
+            } else {
+                backToTopButton.classList.remove('active');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.service-card, .testimonial-card, .stat-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animated elements
+        document.querySelectorAll('.service-card, .testimonial-card, .stat-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>

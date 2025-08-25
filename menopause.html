@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menopause Management - Dr. Mohd. Mughees Ansari</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #7b4d57;
+            --secondary-color: #e6c6d0;
+            --accent-color: #fce4ec;
+            --text-color: #4b2c33;
+            --light-bg: #fff7f9;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            z-index: -1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), #d8b2be);
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--text-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        header:hover {
+            background: linear-gradient(135deg, #d8b2be, var(--secondary-color));
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            animation: fadeInDown 1s;
+        }
+        
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2rem;
+            animation: fadeIn 1.5s;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-top: 30px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        h2:hover {
+            color: #5a3740;
+            border-bottom-color: var(--primary-color);
+        }
+        
+        p {
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        ul {
+            margin-left: 20px;
+            padding-left: 10px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            transition: transform 0.2s ease;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        li:hover {
+            transform: translateX(5px);
+        }
+        
+        li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .info-box {
+            background-color: var(--accent-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--secondary-color), #d8b2be);
+            text-align: center;
+            padding: 15px;
+            color: var(--text-color);
+            margin-top: 40px;
+            font-size: 0.95rem;
+        }
+        
+        strong {
+            color: var(--primary-color);
+        }
+        
+        /* Animations */
+        @keyframes fadeInItem {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        section {
+            animation: fadeInItem 0.8s ease-out;
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+                margin-top: 25px;
+            }
+            
+            p, li {
+                font-size: 1rem;
+            }
+            
+            .info-box {
+                padding: 15px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+            
+            ul {
+                margin-left: 15px;
+            }
+            
+            li {
+                margin-bottom: 6px;
+            }
+        }
+        
+        /* Button style for potential CTA */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(123, 77, 87, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: #5a3740;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(123, 77, 87, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<header class="animate__animated animate__fadeIn">
+    <h1>Menopause Management</h1>
+    <p>Expert Guidance for a Smooth and Healthy Transition</p>
+</header>
+
+<div class="container">
+    <section>
+        <h2>About Menopause</h2>
+        <p>
+            Menopause is a natural biological process that marks the end of a woman's menstrual cycles. 
+            While it typically occurs between the ages of 45 and 55, the experience is unique to each woman. 
+            Symptoms can range from mild to severe and may impact daily life.  
+            Dr. Mohd. Mughees Ansari, a highly experienced gynecologist, offers comprehensive menopause management 
+            to help women transition comfortably and maintain their overall health.
+        </p>
+    </section>
+
+    <section>
+        <h2>Common Menopause Symptoms</h2>
+        <ul>
+            <li>Hot flashes and night sweats</li>
+            <li>Irregular or missed periods before complete cessation</li>
+            <li>Sleep disturbances</li>
+            <li>Mood swings, anxiety, or depression</li>
+            <li>Vaginal dryness and discomfort</li>
+            <li>Decreased libido</li>
+            <li>Bone loss and increased risk of osteoporosis</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>Dr. Ansari's Menopause Management Approach</h2>
+        <ul>
+            <li><strong>Personalized Hormone Replacement Therapy (HRT):</strong> To balance hormonal changes and reduce symptoms.</li>
+            <li><strong>Non-hormonal Treatments:</strong> Safe alternatives for those who cannot take hormones.</li>
+            <li><strong>Bone Health Support:</strong> Preventing and managing osteoporosis through supplements, exercise, and monitoring.</li>
+            <li><strong>Heart Health Monitoring:</strong> Early detection and prevention of cardiovascular issues.</li>
+            <li><strong>Sexual Health Guidance:</strong> Improving comfort and intimacy during and after menopause.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Lifestyle & Emotional Support</h2>
+        <p>
+            Dr. Ansari believes menopause management should address both physical and emotional health. 
+            His care plan includes:
+        </p>
+        <ul>
+            <li>Customized diet and nutrition plans</li>
+            <li>Stress reduction and mindfulness techniques</li>
+            <li>Sleep improvement strategies</li>
+            <li>Counseling and mental well-being support</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>When to Seek Medical Advice</h2>
+        <p>Consult Dr. Ansari if you experience:</p>
+        <ul>
+            <li>Severe or persistent menopausal symptoms</li>
+            <li>Unexpected vaginal bleeding after menopause</li>
+            <li>Rapid bone loss or fractures</li>
+            <li>Significant changes in mood or memory</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Why Choose Dr. Mohd. Mughees Ansari?</h2>
+        <ul>
+            <li>Expertise in comprehensive gynecological care</li>
+            <li>Patient-centered and confidential consultations</li>
+            <li>Evidence-based treatment options</li>
+            <li>Holistic care focusing on physical, emotional, and mental health</li>
+        </ul>
+        <!-- Optional CTA Button -->
+        <!-- <a href="#contact" class="cta-button animate__animated animate__pulse animate__infinite">Schedule a Consultation</a> -->
+    </section>
+</div>
+
+<footer>
+    <p>© 2025 Dr. Mohd. Mughees Ansari | Specialist in Gynecology & Menopause Management</p>
+</footer>
+
+</body>
+</html>

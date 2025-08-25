@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routine Gynecology</title>
+    <style>
+        :root {
+            --primary-color: #7b4d57;
+            --secondary-color: #e6c6d0;
+            --accent-color: #fce4ec;
+            --text-color: #4b2c33;
+            --light-pink: #fff7f9;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--light-pink);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--text-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        header:hover {
+            background-color: #dbb8c4;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.1rem;
+            animation: fadeIn 1.2s ease-in;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        h2:hover {
+            color: #5a3740;
+        }
+        
+        h2:hover::after {
+            width: 100px;
+        }
+        
+        p {
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        ul {
+            margin-left: 20px;
+            padding-left: 10px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            transition: transform 0.2s ease;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+        
+        li:hover {
+            transform: translateX(5px);
+        }
+        
+        .info-box {
+            background-color: var(--accent-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 15px;
+            color: var(--text-color);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        footer:hover {
+            background-color: #dbb8c4;
+        }
+        
+        section {
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media screen and (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .info-box {
+                padding: 15px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+            
+            ul {
+                margin-left: 15px;
+                padding-left: 5px;
+            }
+            
+            li {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Routine Gynecology</h1>
+    <p>Understanding and Caring for Women's Health</p>
+</header>
+
+<div class="container">
+    <section>
+        <h2>What is Routine Gynecology?</h2>
+        <p>
+            Routine gynecology focuses on the regular checkups, screenings, and preventive care needed 
+            to maintain a woman's reproductive and overall health. Visiting a gynecologist regularly 
+            can help in early detection of health issues and ensure healthy living through every stage of life.
+        </p>
+    </section>
+
+    <section>
+        <h2>Why is it Important?</h2>
+        <p>
+            Women often face unique health challenges at different stages of life — from adolescence to 
+            menopause and beyond. Routine gynecological care ensures:
+        </p>
+        <ul>
+            <li>Early detection of reproductive health issues</li>
+            <li>Prevention and treatment of infections</li>
+            <li>Monitoring of menstrual health and irregularities</li>
+            <li>Guidance for family planning and contraception</li>
+            <li>Management of symptoms related to menopause</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>Common Services in Routine Gynecology</h2>
+        <ul>
+            <li>Annual pelvic exams</li>
+            <li>Pap smears (Cervical cancer screening)</li>
+            <li>Breast examination and guidance on self-check</li>
+            <li>Contraception counseling</li>
+            <li>STD/STI screening and treatment</li>
+            <li>Menstrual disorder management</li>
+            <li>Menopause and hormone therapy guidance</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>When Should You Visit a Gynecologist?</h2>
+        <p>
+            Experts recommend that women should begin routine gynecological visits between the ages 
+            of 13–15 or when they become sexually active, whichever comes first. After that, annual visits 
+            are advised, along with any extra appointments if you experience:
+        </p>
+        <ul>
+            <li>Unusual bleeding or spotting</li>
+            <li>Pelvic pain or discomfort</li>
+            <li>Missed or irregular periods</li>
+            <li>Unusual vaginal discharge or odor</li>
+            <li>Concerns about fertility or family planning</li>
+        </ul>
+    </section>
+
+    <section class="info-box">
+        <h2>Tips for a Healthy Gynecological Life</h2>
+        <ul>
+            <li>Maintain a balanced diet and regular exercise</li>
+            <li>Practice safe sexual health</li>
+            <li>Stay up-to-date with screenings and vaccines</li>
+            <li>Manage stress and mental well-being</li>
+            <li>Stay informed about changes in your body</li>
+        </ul>
+    </section>
+</div>
+
+<footer>
+    <p>© 2025 Dr. Mohd. Mughess Ansari | Specialist in Gynecology</p>
+</footer>
+
+</body>
+</html>
